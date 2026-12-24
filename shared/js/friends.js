@@ -1,5 +1,5 @@
 // الاسم إجباري أول مرة وبيتحفظ على الجهاز، وبعدها لوحة: كل واحد وصل لفين. بتشتغل في القائمة الرئيسية وفي صفحة أي مادة
-import config from './firebase-config.js?v=2';
+import config from './firebase-config.js?v=3';
 
 const box = document.getElementById('friends');
 const here = box?.dataset.subject || '';            // فاضي = القائمة الرئيسية
@@ -67,7 +67,6 @@ function askName(first) {
   d.innerHTML = `<form><h2 id="whot">${first ? 'أهلا! اسمك إيه؟' : 'تغيير الاسم'}</h2>
     <p>عشان نشوف كل واحد وصل لفين ونشجع بعض.</p>
     <label for="fname">الاسم أو اللقب</label><input id="fname" maxlength="20" required autocomplete="off" value="${esc(me.name)}">
-    <p class="fine">أي حد بيفتح الموقع هيشوف الاسم ده والتقدم في المذاكرة. الاسم الأول أو لقب كفاية.</p>
     <p id="fnote" role="status"></p>
     <div class="facts"><button class="ok">${first ? 'يلا نذاكر' : 'حفظ'}</button>${first ? '' : '<button type="button" id="fno">إلغاء</button>'}</div></form>`;
   document.body.append(d);
@@ -95,7 +94,7 @@ async function start() {
   note = 'بنحمل اللوحة...'; draw();
   if (!me.name) askName(true);
   try {
-    const { connect } = await import('./backend.js?v=2');
+    const { connect } = await import('./backend.js?v=3');
     api = await connect(config);
   } catch (e) { return fail(); }
   enter();
