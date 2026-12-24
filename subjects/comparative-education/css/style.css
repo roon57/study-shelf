@@ -114,9 +114,9 @@ footer button{min-width:104px}
 #pomo button{width:100%;min-height:44px;padding:2px 4px;font-size:15px}
 #toast{position:fixed;top:14px;right:50%;transform:translateX(50%);z-index:9;width:max-content;max-width:88vw;padding:12px 22px;border-radius:16px;background:var(--red);color:#fff;font-weight:600;text-align:center}
 #toast:empty{display:none}
-#friends{--f-card:var(--snow);--f-ink:var(--ink);--f-soft:var(--soft);--f-main:var(--mid);--f-track:#c5dfe5;max-width:1100px;margin:auto;padding:24px 16px 0}
-@media(min-width:700px){#trail,#lesson,#friends{padding-left:124px}}
-@media(min-width:1320px){#trail,#lesson,#friends{padding-left:16px}}
+#friends{--f-bg:var(--night);--f-ink:#fff}
+@media(min-width:700px){#trail,#lesson{padding-left:124px}}
+@media(min-width:1320px){#trail,#lesson{padding-left:16px}}
 @media(max-width:699px){
   #pomo{position:sticky;top:0;left:0;transform:none;width:auto;flex-direction:row;gap:8px;padding:6px 10px;border-radius:0;box-shadow:none}
   .globe{width:58px;height:58px;border-width:3px}.globe b{font-size:16px}

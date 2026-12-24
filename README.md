@@ -15,9 +15,9 @@
 
 الملخصات للمذاكرة، ومش بديل عن الكتاب المقرر.
 
-## تشغيل اللوحة (مين وصل لفين)
+## مين فاتح دلوقتي
 
-اللوحة مخفية لحد ما `shared/js/firebase-config.js` يتملي:
+الدواير مخفية لحد ما `shared/js/firebase-config.js` يتملي:
 
 1. من [Firebase Console](https://console.firebase.google.com) اعمل مشروع جديد.
 2. Authentication، وبعدها Sign-in method: شغّل **Anonymous**.

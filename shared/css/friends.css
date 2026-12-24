@@ -1,22 +1,16 @@
-/* لوحة الجروب: كل صفحة تديها ألوانها عن طريق --f-* */
-#friends{--f-card:#fff;--f-ink:#2a2540;--f-soft:#5f5878;--f-main:#5a4690;--f-track:#e4dff0;color:var(--f-ink)}
-#friends h2{font-size:28px;margin:0 0 4px;font-weight:800}
-#friends p{margin:0}
-#friends ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
-#friends li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:20px;background:var(--f-card)}
-#friends li>b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--f-track);color:var(--f-main);font:800 23px "Baloo Bhaijaan 2",Tahoma,sans-serif}
-#friends .live>b{background:var(--f-main);color:#fff}
-#friends h3{margin:0;font:800 19px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-wrap:anywhere}
-#friends small{font:400 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--f-soft)}
-#friends .live small{color:var(--f-main);font-weight:600}
-#friends li>button,#friends .got{grid-column:2;justify-self:start}
-#friends .got{font-weight:600;color:var(--f-main)}
-.fbar{display:block;height:10px;margin:6px 0;border-radius:9px;background:var(--f-track);overflow:hidden}
-.fbar i{display:block;height:100%;border-radius:9px;background:var(--f-main)}
-#friends button{min-height:44px;padding:4px 18px;border:2px solid var(--f-main);border-radius:14px;background:var(--f-card);color:var(--f-main);font:600 16px "Baloo Bhaijaan 2",Tahoma,sans-serif;cursor:pointer}
-#friends button:disabled{opacity:.6;cursor:default}
+/* مين فاتح دلوقتي: كل صفحة تديها ألوانها عن طريق --f-* */
+#friends{--f-bg:transparent;--f-ink:#2a2540;position:relative;z-index:8;display:flex;justify-content:flex-end;min-height:56px;padding:6px 16px;background:var(--f-bg);color:var(--f-ink)}
+#friends button{font:600 15px "Baloo Bhaijaan 2",Tahoma,sans-serif;cursor:pointer}
 #friends button:focus-visible{outline:4px solid #ffcf5c;outline-offset:2px}
-.facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+#fstack{display:flex;align-items:center;gap:10px;min-height:44px;padding:2px 8px;border:0;border-radius:14px;background:none;color:inherit}
+#friends .dots{display:flex;gap:0}
+#friends i{flex:none;display:grid;place-items:center;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#5a4690;color:#fff;font:800 17px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+#friends .dots i+i{margin-inline-start:-9px}
+#friends .more{background:#4a4a5a;font-size:13px}
+#flist{position:absolute;left:16px;top:54px;width:230px;max-width:calc(100vw - 32px);padding:14px;border-radius:18px;background:#fff;color:#2a2540;box-shadow:0 8px 30px #0005}
+#flist ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px;max-height:260px;overflow-y:auto}
+#flist li{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#fname-edit{width:100%;min-height:44px;border:2px solid #5a4690;border-radius:12px;background:#fff;color:#5a4690}
 
 /* شاشة الاسم */
 #who{--w-main:#5a4690;width:min(430px,calc(100vw - 32px));padding:0;border:0;border-radius:28px;background:#fff;color:#2a2540;font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
@@ -30,3 +24,4 @@
 #who button{min-height:48px;padding:4px 24px;border:2px solid var(--w-main);border-radius:14px;background:#fff;color:var(--w-main);font:600 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;cursor:pointer}
 #who .ok{background:var(--w-main);color:#fff}
 #who button:focus-visible,#who input:focus-visible{outline:4px solid #ffcf5c;outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
