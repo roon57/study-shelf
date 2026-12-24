@@ -1,5 +1,5 @@
 // الاسم إجباري أول مرة وبيتحفظ على الجهاز، وبعدها لوحة: كل واحد وصل لفين. بتشتغل في القائمة الرئيسية وفي صفحة أي مادة
-import config from './firebase-config.js';
+import config from './firebase-config.js?v=2';
 
 const box = document.getElementById('friends');
 const here = box?.dataset.subject || '';            // فاضي = القائمة الرئيسية
@@ -95,7 +95,7 @@ async function start() {
   note = 'بنحمل اللوحة...'; draw();
   if (!me.name) askName(true);
   try {
-    const { connect } = await import('./backend.js');
+    const { connect } = await import('./backend.js?v=2');
     api = await connect(config);
   } catch (e) { return fail(); }
   enter();
