@@ -171,7 +171,28 @@ function next() {
 }
 const prev = () => { if (n) { n--; show(); } };
 
+// نقل التقدم من متصفح تاني: البيانات بعد # في اللينك، فمش بتوصل لأي سيرفر. بيضيف على الموجود ومش بيمسح منه
+const allQ = () => L.flatMap(l => l.s.filter(s => s.k === 'q'));
+function bring(code) {
+  history.replaceState(null, '', '#map');            // عشان التقدم مايفضلش في العنوان
+  let d;
+  try { d = JSON.parse(atob(code.replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) {}
+  if (!d || ![d.d, d.w].every(Array.isArray) || !d.a || !d.k) { alert('اللينك ناقص. انسخه كله وجرب تاني.'); return; }
+  const done = d.d.filter(i => L[i]);
+  if (!confirm(ar(`ننقل التقدم للمتصفح ده؟ فيه ${done.length} محطة خلصت.`))) return;
+  done.forEach(i => { S.done[i] = 1; delete S.at[i]; });
+  L.forEach((l, i) => {
+    const at = d.a[i], ids = d.k[i];
+    if (!S.done[i] && Number.isInteger(at) && at > (S.at[i] || 0) && at < l.s.length) S.at[i] = at;
+    if (Array.isArray(ids)) l.s[l.s.length - 1].deck.forEach(c => { if (ids.includes(c.id)) (S.known[i] = S.known[i] || {})[c.id] = 1; });
+  });
+  const q = allQ();
+  d.w.forEach(i => { if (q[i]) S.wrong[q[i].t] = 1; });
+  save();
+}
+
 function route() {
+  if (location.hash.startsWith('#move=')) bring(location.hash.slice(6));
   const h = location.hash.slice(1), m = /^s(\d+)$/.exec(h);
   if (h === 'review') open('review');
   else if (m && L[m[1] - 1]) open(m[1] - 1);
