@@ -1,4 +1,4 @@
-// لوحة الجروب: كل واحد وصل لفين. بتشتغل في القائمة الرئيسية وفي صفحة أي مادة
+// الاسم إجباري أول مرة وبيتحفظ على الجهاز، وبعدها لوحة: كل واحد وصل لفين. بتشتغل في القائمة الرئيسية وفي صفحة أي مادة
 import config from './firebase-config.js';
 
 const box = document.getElementById('friends');
@@ -8,10 +8,7 @@ const ar = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
 const keep = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
-const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'abcdefghjkmnpqrstuvwxyz23456789'[n % 31]).join('');
-const invited = (new URLSearchParams(location.search).get('g') || '').toLowerCase();
-
-let me = read(KEY), api, stop, people = {}, cheers = {}, sent = '', sentAt = 0, note = '';
+let me = { name: read(KEY).name || '' }, api, people = {}, cheers = {}, sent = '', sentAt = 0, note = '';
 
 // تقدم كل المواد من اللي محفوظ على الجهاز
 function progress() {
@@ -25,14 +22,14 @@ function progress() {
   return out;
 }
 async function push(force) {
-  if (!api || !me.code) return;
+  if (!api || !me.name) return;
   const subjects = progress(), text = JSON.stringify(subjects);
   // مش بنبعت غير لو فيه تغيير، أو كل دقيقة والصفحة مفتوحة قدامه
   if (!force && text === sent && (document.hidden || Date.now() - sentAt < 60e3)) return;
   sent = text; sentAt = Date.now();
-  try { await api.save(me.code, { name: me.name, subjects }); } catch (e) { sent = ''; fail(); }
+  try { await api.save(config.group, { name: me.name, subjects }); } catch (e) { sent = ''; fail(); }
 }
-const fail = () => { note = 'مش عارفين نوصل للجروب دلوقتي. مذاكرتك محفوظة على جهازك عادي.'; draw(); };
+const fail = () => { note = 'مش عارفين نوصل للوحة دلوقتي. مذاكرتك محفوظة على جهازك عادي.'; draw(); };
 
 function ago(t) {
   const m = Math.round((api.now() - t) / 60e3);
@@ -56,61 +53,59 @@ function row([id, p]) {
       : `<button data-cheer="${esc(id)}" ${did ? 'disabled' : ''}>${did ? 'وصل التشجيع' : 'تشجيع'}${got ? ` ${ar(got)}` : ''}</button>`}</li>`;
 }
 function draw() {
-  if (!me.code) {
-    if (box.querySelector('form')) return;          // مانمسحش اللي بيتكتب
-    box.innerHTML = `<h2>ذاكروا مع بعض</h2><p>${invited ? 'جالك لينك جروب. اكتبي اسمك وادخلي.' : 'اعملي جروب وابعتي اللينك لأصحابك، وكل واحد يشوف التاني وصل لفين.'}</p>
-      <form><label for="fname">اسمك أو لقبك</label><input id="fname" maxlength="20" required autocomplete="off">
-      <label for="fcode">كود الجروب، ولو هتعملي جروب جديد سيبيه فاضي</label><input id="fcode" maxlength="8" dir="ltr" autocomplete="off" autocapitalize="off" value="${esc(invited)}">
-      <button>ادخلي</button><p id="fnote" role="status"></p></form>
-      <p class="fine">كل اللي معاه الكود هيشوف اسمك ووصلتي لفين. متكتبيش الاسم بالكامل.</p>`;
-    return;
-  }
   const all = Object.entries(people).filter(([, p]) => p && p.name)
     .sort(([, a], [, b]) => (b.at - a.at));
-  box.innerHTML = `<h2>الجروب</h2>${note ? `<p role="status">${note}</p>` : ''}
-    <ul>${all.map(row).join('')}</ul>${all.length < 2 && !note ? '<p>لسه مفيش غيرك. انسخي اللينك وابعتيه لأصحابك.</p>' : ''}
-    <div class="facts"><button data-do="copy">انسخي لينك الجروب</button><span>الكود: <bdi>${esc(me.code)}</bdi></span><button data-do="leave">خروج من الجروب</button></div>`;
+  box.innerHTML = `<h2>مين وصل لفين</h2>${note ? `<p role="status">${note}</p>` : ''}
+    ${api ? `<ul>${all.map(row).join('')}</ul>` : ''}
+    <div class="facts"><span>داخل باسم: <bdi>${esc(me.name)}</bdi></span><button data-do="name">تغيير الاسم</button></div>`;
+}
+
+// شاشة الاسم. first = أول زيارة، ومش بتتقفل غير بعد كتابة الاسم
+function askName(first) {
+  const d = document.createElement('dialog');
+  d.id = 'who'; d.setAttribute('aria-labelledby', 'whot');
+  d.innerHTML = `<form><h2 id="whot">${first ? 'أهلا! اسمك إيه؟' : 'تغيير الاسم'}</h2>
+    <p>عشان نشوف كل واحد وصل لفين ونشجع بعض.</p>
+    <label for="fname">الاسم أو اللقب</label><input id="fname" maxlength="20" required autocomplete="off" value="${esc(me.name)}">
+    <p class="fine">أي حد بيفتح الموقع هيشوف الاسم ده والتقدم في المذاكرة. الاسم الأول أو لقب كفاية.</p>
+    <p id="fnote" role="status"></p>
+    <div class="facts"><button class="ok">${first ? 'يلا نذاكر' : 'حفظ'}</button>${first ? '' : '<button type="button" id="fno">إلغاء</button>'}</div></form>`;
+  document.body.append(d);
+  const close = () => { d.close(); d.remove(); };
+  d.addEventListener('cancel', e => { e.preventDefault(); if (!first) close(); });
+  d.addEventListener('keydown', e => { e.stopPropagation(); if (first && e.key === 'Escape') e.preventDefault(); });
+  d.addEventListener('close', () => { if (first && !me.name) d.showModal(); });
+  d.querySelector('#fno')?.addEventListener('click', close);
+  d.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = d.querySelector('#fname').value.trim();
+    if (!name) { d.querySelector('#fnote').textContent = 'لازم اسم أو لقب عشان ندخل.'; return; }
+    me = { name }; keep(me); close(); draw(); push(true);
+  });
+  d.showModal();
 }
 function enter() {
-  note = ''; stop?.(); people = {}; cheers = {};
-  stop = api.watch(me.code, p => { people = p; note = ''; draw(); }, c => { cheers = c; draw(); }, fail);
+  note = '';
+  api.watch(config.group, p => { people = p; note = ''; draw(); }, c => { cheers = c; draw(); }, fail);
   push(true); draw();
 }
 
 async function start() {
   box.hidden = false;
-  if (me.code) { note = 'بنحمل الجروب...'; box.innerHTML = `<h2>الجروب</h2><p role="status">${note}</p>`; } else draw();
+  note = 'بنحمل اللوحة...'; draw();
+  if (!me.name) askName(true);
   try {
     const { connect } = await import('./backend.js');
     api = await connect(config);
-  } catch (e) {
-    if (me.code) box.innerHTML = '<h2>الجروب</h2><p role="status">مش عارفين نوصل للجروب دلوقتي. مذاكرتك محفوظة على جهازك عادي.</p>';
-    return;
-  }
-  if (me.code) enter();
+  } catch (e) { return fail(); }
+  enter();
   addEventListener('hashchange', () => push());
   document.addEventListener('visibilitychange', () => push());
-  setInterval(() => { push(); if (me.code && !document.hidden && !box.contains(document.activeElement)) draw(); }, 20e3);
+  setInterval(() => { push(); if (!document.hidden && !box.contains(document.activeElement)) draw(); }, 20e3);
 }
-box?.addEventListener('submit', e => {
-  e.preventDefault();
-  const name = box.querySelector('#fname').value.trim(), code = box.querySelector('#fcode').value.trim().toLowerCase();
-  const say = t => { box.querySelector('#fnote').textContent = t; };
-  if (!name) return say('اكتبي اسم أو لقب الأول.');
-  if (code && !/^[a-z0-9]{8}$/.test(code)) return say('الكود 8 حروف وأرقام إنجليزي.');
-  if (!api) return say('لسه بنوصل، جربي تاني كمان ثواني.');
-  me = { name, code: code || newCode() }; keep(me); enter();
-});
 box?.addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b || !api) return;
-  if (b.dataset.cheer) { b.disabled = true; try { await api.cheer(me.code, b.dataset.cheer); } catch (x) { b.disabled = false; } }
-  if (b.dataset.do === 'copy') {
-    const u = new URL(here ? '../../index.html' : 'index.html', location.href); u.search = '?g=' + me.code; u.hash = '';
-    try { await navigator.clipboard.writeText(u.href); b.textContent = 'اتنسخ'; } catch (x) { b.textContent = 'ابعتي الكود بدل اللينك'; }
-  }
-  if (b.dataset.do === 'leave') {
-    try { await api.leave(me.code); } catch (x) { return fail(); }
-    stop?.(); me = {}; keep(me); people = {}; sent = ''; draw();
-  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.do === 'name') askName(false);
+  if (b.dataset.cheer && api) { b.disabled = true; try { await api.cheer(config.group, b.dataset.cheer); } catch (x) { b.disabled = false; } }
 });
 if (box && config.databaseURL) start();

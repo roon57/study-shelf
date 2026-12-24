@@ -25,10 +25,10 @@ function change(finished) {
     if (finished) T.n++;
     T.mode = finished && T.n % 4 === 0 ? 'long' : 'rest';
     T.left = total(); T.run = finished && !late; T.end = Date.now() + T.left * 1000;
-    if (finished) say(ar(`الجلسة خلصت. راحة ${total() / 60} دقايق، قومي اتحركي`));
+    if (finished) say(ar(`الجلسة خلصت. راحة ${total() / 60} دقايق، قوم اتحرك`));
   } else {
     T.mode = 'focus'; T.left = total(); T.run = false;
-    if (finished) say('الراحة خلصت. دوسي ابدئي لما تكوني جاهزة');
+    if (finished) say('الراحة خلصت. دوس ابدأ لما تكون جاهز');
   }
   if (finished) beep();
   save(); draw();
@@ -40,7 +40,7 @@ function draw() {
   $('psnow').style.height = (1 - s / total()) * 100 + '%';
   $('pomo').className = T.mode === 'focus' ? '' : 'rest';
   $('pmode').textContent = { focus: 'تركيز', rest: 'راحة', long: 'راحة طويلة' }[T.mode];
-  $('pgo').textContent = T.run ? 'وقفي' : T.left < total() ? 'كملي' : 'ابدئي';
+  $('pgo').textContent = T.run ? 'وقّف' : T.left < total() ? 'كمّل' : 'ابدأ';
   $('plen').textContent = ar(`${T.len} د`);
   $('plen').disabled = T.run || T.mode !== 'focus';
   const on = T.mode === 'long' ? 4 : T.n % 4;

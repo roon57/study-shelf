@@ -49,7 +49,7 @@ for (const line of window.COURSE.join('\n').split('\n')) {
 let to;
 for (const line of window.EXTRA.split('\n')) {
   if (line[0] === '@') to = L[line.slice(1) - 1];
-  else if (line) { const [p, t, ...o] = line.split('|'); to.s.push({ k: 'q', t, o, why: `راجعي صفحة ${p}.` }); }
+  else if (line) { const [p, t, ...o] = line.split('|'); to.s.push({ k: 'q', t, o, why: `راجع صفحة ${p}.` }); }
 }
 for (const l of L) {
   const deck = [];
@@ -58,7 +58,7 @@ for (const l of L) {
     (s.c || [{ i: s.i }]).forEach((c, b) => {
       const from = s.t + (c.h ? ': ' + c.h : '');
       const bars = s.k === 'bars', names = c.i.map(x => bars ? x[0] : x[1]);
-      if (!bars && c.i.length > 2) deck.push({ id: `${a}-${b}`, from, ask: `اذكري الـ${c.i.length}`, list: names });
+      if (!bars && c.i.length > 2) deck.push({ id: `${a}-${b}`, from, ask: `اذكر الـ${c.i.length}`, list: names });
       c.i.forEach((x, i) => x[2] && deck.push({ id: `${a}-${b}-${i}`, from, ask: names[i], text: x[2] }));
     });
   });
@@ -91,9 +91,9 @@ function home() {
   cur = -1; $('lesson').hidden = true; $('home').hidden = false;
   const d = L.filter((_, i) => S.done[i]).length;
   $('bar').style.width = d / L.length * 100 + '%';
-  $('count').textContent = ar(`خلصتي ${d} من ${L.length} محطة`);
-  $('go').textContent = d === L.length ? 'من الأول' : d || Object.keys(S.at).length ? 'كملي من مكانك' : 'ابدئي';
-  $('trail').innerHTML = groups.map(g => `<h2>${g.t}</h2><ol class="stops">${g.l.map(i => `<li><button data-l="${i}" class="${S.done[i] ? 'done' : ''}"><b>${ar(i + 1)}</b><span>${ar(L[i].t)}<small>${ar(`ص ${L[i].p}`)}${S.done[i] ? '، خلصت' : S.at[i] ? ar(`، وقفتي عند ${S.at[i] + 1} من ${L[i].s.length}`) : ar(`، ${L[i].nc} شاشات و${L[i].nq} سؤال`)}</small></span></button></li>`).join('')}</ol>`).join('');
+  $('count').textContent = ar(`خلصت ${d} من ${L.length} محطة`);
+  $('go').textContent = d === L.length ? 'من الأول' : d || Object.keys(S.at).length ? 'كمّل من مكانك' : 'ابدأ';
+  $('trail').innerHTML = groups.map(g => `<h2>${g.t}</h2><ol class="stops">${g.l.map(i => `<li><button data-l="${i}" class="${S.done[i] ? 'done' : ''}"><b>${ar(i + 1)}</b><span>${ar(L[i].t)}<small>${ar(`ص ${L[i].p}`)}${S.done[i] ? '، خلصت' : S.at[i] ? ar(`، وقفت عند ${S.at[i] + 1} من ${L[i].s.length}`) : ar(`، ${L[i].nc} شاشات و${L[i].nq} سؤال`)}</small></span></button></li>`).join('')}</ol>`).join('');
 }
 
 function open(id) {
@@ -102,7 +102,7 @@ function open(id) {
     const all = [];
     L.forEach(l => l.s.forEach(s => s.k === 'q' && all.push(s)));
     shuffle(all); all.sort((a, b) => (S.wrong[b.t] ? 1 : 0) - (S.wrong[a.t] ? 1 : 0));
-    steps = all; n = 0; $('lname').textContent = 'مراجعة: اللي غلطتي فيه الأول';
+    steps = all; n = 0; $('lname').textContent = 'مراجعة: اللي غلطت فيه الأول';
   } else {
     steps = L[id].s; n = S.done[id] ? 0 : Math.min(S.at[id] || 0, steps.length - 1);
     $('lname').textContent = ar(`${id + 1}. ${L[id].t}`);
@@ -131,7 +131,7 @@ function show() {
   scrollTo(0, 0);
 }
 
-// كارت كارت: افتكري، اظهري، واحكمي. «لسه» بيرجع في الآخر
+// كارت كارت: افتكر، اظهر، واحكم. «لسه» بيرجع في الآخر
 let seen = false, queue = [], qFor = null;
 function recall(s) {
   const k = S.known[cur] = S.known[cur] || {};
@@ -140,11 +140,11 @@ function recall(s) {
   const good = qs.filter(i => steps[i].mix[answered[i]] === steps[i].o[0]).length;
   const c = queue[0], ok = s.deck.length - queue.length;
   $('stage').innerHTML = `<h2>اختبار التفاصيل</h2>
-    <p class="intro">${ar(qs.length ? `الأسئلة: ${good} صح من ${qs.length}. ` : '')}كل كارت في المحطة، واحد واحد. قولي الإجابة بنفسك وبعدها اظهريها.</p>
-    <div class="track known"><i style="width:${ok / s.deck.length * 100}%"></i></div><p class="pg">${ar(`عرفتي ${ok} من ${s.deck.length}`)}</p>
+    <p class="intro">${ar(qs.length ? `الأسئلة: ${good} صح من ${qs.length}. ` : '')}كل كارت في المحطة، واحد واحد. قول الإجابة بنفسك وبعدها اظهرها.</p>
+    <div class="track known"><i style="width:${ok / s.deck.length * 100}%"></i></div><p class="pg">${ar(`عرفت ${ok} من ${s.deck.length}`)}</p>
     ${c ? `<div class="flash"><p class="pg">${ar(c.from)}</p><h3>${ar(c.ask)}</h3>${seen ? (c.list ? `<ul>${c.list.map(x => `<li>${ar(x)}</li>`).join('')}</ul>` : `<p>${hl(c.text)}</p>`) : ''}</div>
-    <div class="acts">${seen ? '<button data-r="yes" class="main">عرفتها</button><button data-r="no">لسه</button>' : '<button data-r="see" class="main">اظهري الإجابة</button>'}</div>`
-    : '<div class="flash"><h3>حفظتي كل تفاصيل المحطة.</h3></div><div class="acts"><button data-r="again">من الأول</button></div>'}`;
+    <div class="acts">${seen ? '<button data-r="yes" class="main">عرفتها</button><button data-r="no">لسه</button>' : '<button data-r="see" class="main">اظهر الإجابة</button>'}</div>`
+    : '<div class="flash"><h3>حفظت كل تفاصيل المحطة.</h3></div><div class="acts"><button data-r="again">من الأول</button></div>'}`;
 }
 function judge(r) {
   const s = steps[n];
@@ -186,7 +186,7 @@ $('next').onclick = next;
 $('prev').onclick = prev;
 $('hide').onclick = () => {
   const on = $('stage').classList.toggle('quizme');
-  $('hide').setAttribute('aria-pressed', on); $('hide').textContent = on ? 'اظهري الشرح' : 'اخفي الشرح';
+  $('hide').setAttribute('aria-pressed', on); $('hide').textContent = on ? 'اظهر الشرح' : 'اخفِ الشرح';
 };
 $('stage').addEventListener('click', e => {
   const d = e.target.closest('[data-r]'); if (d) { judge(d.dataset.r); return; }

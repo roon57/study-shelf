@@ -15,8 +15,8 @@ const draw = () => {
     return `<a class="subject" href="subjects/${s.folder}/index.html" style="--bg:${t.bg};--ink:${t.ink};--accent:${t.accent};--on:${t.on}">
       <img src="subjects/${s.folder}/cover.svg" alt="">
       ${fx[t.fx] ? `<span class="fx" aria-hidden="true">${fx[t.fx]()}</span>` : ''}
-      <div><h2>${s.title}</h2><p>${ar(d ? `خلصتي ${d} من ${s.total} محطة` : s.note)}</p>${d ? `<span class="bar"><i style="width:${d / s.total * 100}%"></i></span>` : ''}</div>
-      <span class="go">${d ? 'كملي' : 'ابدئي'}</span></a>`;
+      <div><h2>${s.title}</h2><p>${ar(d ? `خلصت ${d} من ${s.total} محطة` : s.note)}</p>${d ? `<span class="bar"><i style="width:${d / s.total * 100}%"></i></span>` : ''}</div>
+      <span class="go">${d ? 'كمّل' : 'ابدأ'}</span></a>`;
   }).join('');
 };
 draw();
