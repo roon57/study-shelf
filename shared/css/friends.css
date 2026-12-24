@@ -1,0 +1,23 @@
+/* لوحة الجروب: كل صفحة تديها ألوانها عن طريق --f-* */
+#friends{--f-card:#fff;--f-ink:#2a2540;--f-soft:#5f5878;--f-main:#5a4690;--f-track:#e4dff0;color:var(--f-ink)}
+#friends h2{font-size:28px;margin:0 0 4px;font-weight:800}
+#friends p{margin:0}
+#friends ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+#friends li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:20px;background:var(--f-card)}
+#friends li>b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--f-track);color:var(--f-main);font:800 23px "Baloo Bhaijaan 2",Tahoma,sans-serif}
+#friends .live>b{background:var(--f-main);color:#fff}
+#friends h3{margin:0;font:800 19px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-wrap:anywhere}
+#friends small{font:400 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--f-soft)}
+#friends .live small{color:var(--f-main);font-weight:600}
+#friends li>button,#friends .got{grid-column:2;justify-self:start}
+#friends .got{font-weight:600;color:var(--f-main)}
+.fbar{display:block;height:10px;margin:6px 0;border-radius:9px;background:var(--f-track);overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:9px;background:var(--f-main)}
+#friends button{min-height:44px;padding:4px 18px;border:2px solid var(--f-main);border-radius:14px;background:var(--f-card);color:var(--f-main);font:600 16px "Baloo Bhaijaan 2",Tahoma,sans-serif;cursor:pointer}
+#friends button:disabled{opacity:.6;cursor:default}
+#friends button:focus-visible,#friends input:focus-visible{outline:4px solid #ffcf5c;outline-offset:2px}
+#friends form{display:grid;gap:6px;max-width:440px;margin:14px 0 8px;padding:18px;border-radius:20px;background:var(--f-card)}
+#friends input{min-height:46px;padding:6px 12px;border:2px solid var(--f-track);border-radius:12px;background:#fff;color:#1c1c28;font:16px "IBM Plex Sans Arabic",Tahoma,sans-serif}
+#friends form button{background:var(--f-main);color:#fff;margin-top:6px}
+#friends .fine{font-size:14px;color:var(--f-soft)}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}

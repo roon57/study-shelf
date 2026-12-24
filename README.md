@@ -14,3 +14,12 @@
 2. ضيفي المادة وألوان ثيمها في `js/subjects.js`.
 
 الملخصات للمذاكرة، ومش بديل عن الكتاب المقرر.
+
+## تشغيل الجروب (مين وصل لفين)
+
+الجروب مخفي لحد ما `shared/js/firebase-config.js` يتملي:
+
+1. من [Firebase Console](https://console.firebase.google.com) اعملي مشروع جديد.
+2. Authentication، وبعدها Sign-in method: شغلي **Anonymous**.
+3. Realtime Database: اعملي قاعدة بيانات بوضع **Locked**، وانسخي محتوى `database.rules.json` في تبويب Rules ودوسي Publish.
+4. Project settings: ضيفي Web app، وانسخي قيم `firebaseConfig` في الملف. القيم دي عامة بطبيعتها، والحماية في الـ Rules.

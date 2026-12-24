@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "groups": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[a-z0-9]{8}$/)",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && $code.matches(/^[a-z0-9]{8}$/)",
+          ".validate": "newData.hasChildren(['name', 'at'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+          "at": { ".validate": "newData.val() === now" },
+          "subjects": {
+            "$subject": {
+              ".validate": "$subject.length <= 60 && newData.hasChildren(['done', 'now'])",
+              "done": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
+              "now": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
+              "$other": { ".validate": false }
+            }
+          },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "cheers": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[a-z0-9]{8}$/)",
+        "$to": {
+          "$from": {
+            ".write": "auth != null && auth.uid === $from && $from !== $to && $code.matches(/^[a-z0-9]{8}$/)",
+            ".validate": "newData.val() === now"
+          }
+        }
+      }
+    }
+  }
+}
