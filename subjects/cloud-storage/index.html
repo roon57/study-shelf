@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة التخزين السحابي</title>
+<meta name="description" content="تطبيقات التخزين السحابي في 31 محطة مرئية قصيرة، مع أرقام صفحات الكتاب وأسئلة واختبار تفاصيل وتايمر بومودورو.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../shared/css/friends.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="clouds" aria-hidden="true"></div>
+
+<aside id="pomo" aria-label="تايمر بومودورو">
+  <div class="globe" role="timer"><i id="pfill"></i><b id="ptime">٢٥:٠٠</b></div>
+  <strong id="pmode">تركيز</strong>
+  <div class="pdots" id="pdots" aria-hidden="true"></div>
+  <button id="pgo" class="main">ابدأ</button>
+  <button id="plen" title="غيّر مدة التركيز">٢٥ د</button>
+  <button id="pskip">تخطي</button>
+</aside>
+<p id="toast" role="status"></p>
+
+<div id="friends" hidden></div>
+
+<main id="home">
+  <header>
+    <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a78"/><stop offset=".45" stop-color="#8a4a96"/><stop offset=".72" stop-color="#ee7f7c"/><stop offset="1" stop-color="#ffc79a"/></linearGradient>
+<linearGradient id="bal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9d4d"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<g id="balloon"><path d="M0-84C-60-84-72-26-50 10-38 30-20 40-14 56H14C20 40 38 30 50 10 72-26 60-84 0-84Z" fill="url(#bal)"/><path d="M0-84C-26-84-34-26-24 12-18 32-10 42-7 56H7C10 42 18 32 24 12 34-26 26-84 0-84Z" fill="#fff3e6"/><path d="M0-84C-9-84-12-26-8 12-6 32-3 42-2 56H2C3 42 6 32 8 12 12-26 9-84 0-84Z" fill="#c23a6e"/><path d="M-13 56-10 76M13 56 10 76" stroke="#3b1d4a" stroke-width="3"/><path d="M-13 76H13L10 96H-10Z" fill="#8a4a1c"/><path d="M-15 74H15V80H-15Z" fill="#5d2f10"/></g>
+<g id="puff"><path d="M-150 60C-190 60-190 6-146 8-140-34-84-40-66-12-46-64 40-62 52-10 82-34 134-18 130 16 176 12 180 60 140 60Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1200V520H0Z"/>
+<circle cx="600" cy="400" r="92" fill="#fff0c9"/><circle cx="600" cy="400" r="140" fill="#fff0c9" opacity=".28"/>
+<g fill="#f7a59a" opacity=".75"><use href="#puff" x="190" y="330"/><use href="#puff" x="1010" y="318"/><use href="#puff" x="800" y="372"/></g>
+<use href="#balloon" transform="translate(690 306) scale(1.150)"/>
+<use href="#balloon" transform="translate(505 330) scale(.5)"/>
+<use href="#balloon" transform="translate(180 260) scale(.62)"/>
+<use href="#balloon" transform="translate(345 176) scale(.5)"/>
+<g fill="#ffd9c4"><use href="#puff" x="60" y="420"/><use href="#puff" x="380" y="428"/><use href="#puff" x="860" y="430"/><use href="#puff" x="1130" y="410"/></g>
+<g fill="#fff4ea"><use href="#puff" x="200" y="478"/><use href="#puff" x="560" y="486"/><use href="#puff" x="720" y="476"/><use href="#puff" x="1010" y="484"/><path d="M0 505H1200V520H0Z"/></g>
+    </svg>
+    <div class="hi">
+      <h1>تطبيقات التخزين السحابي</h1>
+      <p>المقرر كله في محطات قصيرة. شاشة واحدة، فكرة واحدة.</p>
+      <div class="acts"><button id="go" class="main">ابدأ</button><button id="rev">أسئلة مراجعة</button><a class="btn" href="../../index.html">كل المواد</a></div>
+      <div class="prog"><i id="bar"></i></div><p id="count" class="small"></p>
+    </div>
+  </header>
+  <div id="trail"></div>
+</main>
+
+<main id="lesson" hidden>
+  <nav>
+    <button id="back">الخريطة</button>
+    <strong id="lname"></strong>
+    <button id="hide" aria-pressed="false">اخفِ الشرح</button>
+  </nav>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <section id="stage" aria-live="polite"></section>
+  <footer><button id="prev">السابق</button><span id="pos"></span><button id="next" class="main">التالي</button></footer>
+</main>
+
+<script src="js/data-1.js?v=1"></script>
+<script src="js/data-2.js?v=1"></script>
+<script src="js/data-3.js?v=1"></script>
+<script src="js/data-4.js?v=1"></script>
+<script src="js/script.js?v=1"></script>
+<script src="js/timer.js?v=1"></script>
+<script type="module" src="../../shared/js/friends.js?v=4"></script>
+</body>
+</html>
