@@ -1,0 +1,180 @@
+/* شروق فوق السحاب، ثابت في الوضعين: خوخي، بنفسجي غامق، برتقالي */
+:root{color-scheme:light;--night:#4a2a78;--mid:#6b3f8f;--ice:#ffe9db;--snow:#fffaf6;--ink:#33183f;--soft:#6d4a63;--red:#c2410c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ice);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,strong,button{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}
+button{min-height:46px;padding:6px 20px;border:2px solid var(--mid);border-radius:14px;background:var(--snow);color:var(--mid);font-size:17px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:4px solid #ffcf5c;outline-offset:2px}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+.small{font-size:15px}
+mark{background:#ffe08a;color:inherit;border-radius:5px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* سحاب بيعدي بهدوء */
+#clouds{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#clouds i{position:absolute;right:-260px;aspect-ratio:3;border-radius:99px;background:#fff9;animation:drift linear infinite}
+#clouds i::before,#clouds i::after{content:"";position:absolute;bottom:35%;border-radius:50%;background:inherit;aspect-ratio:1}
+#clouds i::before{width:42%;right:16%}#clouds i::after{width:32%;left:18%}
+#clouds i{background:#fff6ee}
+@keyframes drift{to{transform:translateX(calc(-100vw - 540px))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#clouds{display:none}}
+
+/* الرئيسية */
+header{position:relative;min-height:min(540px,88vh);background:var(--night);color:#fff;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hi{position:relative;max-width:1100px;margin:auto;padding:36px 20px 230px}
+h1{font-size:clamp(38px,7vw,60px);line-height:1.15;font-weight:800}
+.hi p{max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.prog{height:12px;max-width:340px;border-radius:9px;background:#0009;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff;border-radius:9px}
+#trail{max-width:1100px;margin:auto;padding:12px 16px 60px}
+#trail h2{font-size:28px;margin:28px 0 12px;font-weight:800}
+.stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.stops button{display:flex;align-items:center;gap:14px;width:100%;height:100%;min-height:84px;padding:12px 14px;border:0;border-radius:20px;text-align:start;color:var(--ink);line-height:1.35;box-shadow:0 4px 0 #f3c3a8}
+.stops b{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--mid);color:#fff;font-size:21px}
+.stops small{display:block;font:400 14px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--soft)}
+.stops .done b{background:var(--red)}
+
+/* الدرس */
+#lesson{position:relative;z-index:6;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:1060px;margin:auto;padding:0 16px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+nav strong{flex:1;text-align:center;line-height:1.3;font-size:17px}
+nav button{padding:4px 12px;font-size:15px}
+nav [aria-pressed=true]{background:var(--mid);color:#fff}
+.dots{display:flex;gap:4px}
+.dots i{flex:1;height:7px;border-radius:9px;background:#f3c3a8}
+.dots .on{background:var(--red)}
+#stage{flex:1;padding:22px 0}
+#stage h2{font-size:clamp(27px,5vw,38px);line-height:1.25;font-weight:800}
+.pg{color:var(--soft);font-size:15px}
+.intro{margin-top:6px;max-width:44em}
+footer{position:sticky;bottom:0;background:var(--ice);z-index:6;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+footer button{min-width:104px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:18px}
+.card{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:18px;background:var(--snow);box-shadow:0 4px 0 #f3c3a8}
+.card svg{flex:none;width:44px;height:44px;padding:9px;border-radius:13px;background:var(--mid);color:#fff}
+.card:nth-child(3n+2) svg{background:var(--red)}
+.card:nth-child(3n) svg{background:#b8336a}
+.card h3{font-size:19px;line-height:1.35;font-weight:800}
+.card p{line-height:1.6}
+.warn{display:flex;gap:10px;margin-top:18px;padding:12px 16px;border-radius:16px;background:#fff3cd;color:#463400}
+.warn svg{flex:none;width:26px;height:26px;margin-top:2px}
+/* إخفاء الشرح */
+.quizme .card p,.quizme .val{filter:blur(7px);user-select:none}
+.quizme .card,.quizme .row{cursor:pointer}
+.quizme .open p,.quizme .open .val{filter:none;user-select:auto}
+/* خريطة ذهنية */
+.hub{width:max-content;max-width:100%;margin:20px auto 0;padding:14px 28px;border-radius:99px;background:var(--red);color:#fff;font:800 22px/1.3 "Baloo Bhaijaan 2",Tahoma,sans-serif;text-align:center}
+.map{position:relative;padding-top:34px;margin-top:0}
+.map::before{content:"";position:absolute;top:0;right:50%;height:18px;border-right:4px solid var(--red)}
+.map::after{content:"";position:absolute;top:16px;right:12%;left:12%;border-top:4px solid var(--red)}
+.map .card{position:relative}
+.map .card::before{content:"";position:absolute;top:-17px;right:50%;height:17px;border-right:4px solid var(--red)}
+/* خط زمني */
+.time{list-style:none;margin:20px 0 0;padding:0 26px 0 0;border-right:5px solid var(--mid)}
+.time li{position:relative;margin-bottom:12px}
+.time li::before{content:"";position:absolute;right:-38px;top:24px;width:19px;height:19px;border-radius:50%;background:var(--red);border:4px solid var(--ice)}
+/* خطوات */
+.flow{list-style:none;padding:0;counter-reset:n;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.flow .card{flex-direction:column;counter-increment:n;position:relative}
+.flow .card::after{content:counter(n,arabic-indic);position:absolute;left:14px;top:10px;font:800 34px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#e3a98c}
+/* مقابلة */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.vs section{padding:14px;border-radius:24px;background:var(--mid)}
+.vs section+section{background:#b8336a}
+.vs section>h3{color:#fff;font-size:22px;text-align:center;line-height:1.35}
+.vs .grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.vs .card{box-shadow:none}
+/* أعمدة أرقام */
+.row{margin-top:16px}
+.row div{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.val{flex:none;font:800 26px/1.2 "Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--red)}
+.track{display:block;height:24px;border-radius:9px;background:var(--snow);overflow:hidden}
+.track i{display:block;height:100%;background:var(--mid);border-radius:9px}
+.row:nth-of-type(even) .track i{background:var(--red)}
+/* سؤال */
+.opts{display:grid;gap:10px;margin-top:20px;max-width:640px}
+.opts button{text-align:start;padding:12px 18px;color:var(--ink);line-height:1.4}
+.opts button:disabled{opacity:1}
+.opts .yes{background:#0f6b57;border-color:#0f6b57;color:#fff}
+.opts .no{background:var(--red);border-color:var(--red);color:#fff}
+.why{margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--snow);max-width:640px}
+@media(max-width:560px){.map::before,.map::after,.map .card::before{display:none}.map{padding-top:12px}.scene{height:100%}}
+
+/* بومودورو: كرة ثلج بتتملي مع الوقت */
+#pomo{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:7;width:98px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 8px;border-radius:24px;background:var(--mid);color:#fff;box-shadow:0 5px 0 #4a2a7855}
+#pomo.rest{background:#b8336a}
+.globe{position:relative;flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;border:4px solid #fff;background:var(--night);overflow:hidden}
+.globe i{position:absolute;inset:auto 0 0;height:0;background:#ef7d3b;border-top:3px solid #fff}
+.rest .globe i{background:#ffb27d}
+.globe b{position:relative;font:800 21px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif;direction:ltr;unicode-bidi:isolate}
+.pdots{display:flex;gap:5px}
+.pdots i{width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.pdots .on{background:#fff}
+#pomo button{width:100%;min-height:44px;padding:2px 4px;font-size:15px}
+#toast{position:fixed;top:14px;right:50%;transform:translateX(50%);z-index:9;width:max-content;max-width:88vw;padding:12px 22px;border-radius:16px;background:var(--red);color:#fff;font-weight:600;text-align:center}
+#toast:empty{display:none}
+#friends{--f-bg:var(--night);--f-ink:#fff}
+@media(min-width:700px){#trail,#lesson{padding-left:124px}}
+@media(min-width:1320px){#trail,#lesson{padding-left:16px}}
+@media(max-width:699px){
+  #pomo{position:sticky;top:0;left:0;transform:none;width:auto;flex-direction:row;gap:8px;padding:6px 10px;border-radius:0;box-shadow:none}
+  .globe{width:58px;height:58px;border-width:3px}.globe b{font-size:16px}
+  .pdots{display:none}#pomo strong{flex:1;font-size:15px}
+  #pomo button{width:auto;padding:2px 11px}
+}
+
+/* اختبار التفاصيل */
+.known{height:14px;margin-top:14px;max-width:640px}.known i{background:var(--red)}
+.flash{max-width:640px;min-height:190px;margin-top:14px;padding:22px;border-radius:24px;background:var(--snow);box-shadow:0 5px 0 #f3c3a8}
+.flash h3{font-size:27px;line-height:1.35;font-weight:800;margin-bottom:8px}
+.flash ul{margin:0;padding-right:22px}
+.dots{gap:3px}
+
+/* رابط الرجوع للقائمة الرئيسية */
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;border:2px solid #fff;border-radius:14px;color:#fff;font:600 17px "Baloo Bhaijaan 2",Tahoma,sans-serif;text-decoration:none}
+.btn:focus-visible{outline:4px solid #ffcf5c;outline-offset:2px}
+
+/* رقم صفحة الكتاب جنب كل معلومة */
+.p{display:inline-block;margin-top:6px;padding:0 9px;border-radius:99px;background:#f6dccb;color:#5b2c4a;font:600 13px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;white-space:nowrap}
+/* مشهد مرسوم فوق الكروت */
+.scene-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-top:18px;padding:18px 14px;border-radius:24px;background:linear-gradient(#ffc9a3,#ffe3cf)}
+.scene-row figure{display:grid;justify-items:center;gap:6px;margin:0;max-width:150px;text-align:center}
+.scene-row figure svg{width:76px;height:76px}
+.scene-row figcaption{font:600 16px/1.35 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+.op{display:grid;place-items:center;color:var(--mid);font:800 34px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+.op svg{width:32px;fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}
+.op small{padding:4px 12px;border-radius:99px;background:var(--mid);color:#fff;font-size:15px}
+/* هرم الطبقات */
+.stack{display:grid;justify-items:center;gap:10px;list-style:none;margin:20px 0 0;padding:0}
+.stack .card{width:58%}.stack .card:nth-child(2){width:79%}.stack .card:nth-child(3){width:100%}
+/* جدول مقارنة */
+.cmp{width:100%;margin-top:18px;border-collapse:separate;border-spacing:0 8px;table-layout:fixed}
+.cmp thead th{padding:10px 14px;background:var(--mid);color:#fff;font:800 18px/1.35 "Baloo Bhaijaan 2",Tahoma,sans-serif;text-align:start}
+.cmp thead th:first-child{border-radius:0 16px 16px 0}.cmp thead th:last-child{border-radius:16px 0 0 16px}
+.cmp tbody th,.cmp td{padding:12px 14px;background:var(--snow);vertical-align:top;text-align:start;line-height:1.55;overflow-wrap:anywhere}
+.cmp tbody th{border-radius:0 16px 16px 0;background:#ffd9c0;font:800 17px/1.4 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+.cmp tbody th .p{display:table;background:#fff3ea}
+.cmp td:last-child{border-radius:16px 0 0 16px}
+.cmp.n2 th:first-child{width:30%}.cmp.n3 th:first-child{width:24%}.cmp.n4 th:first-child{width:18%}
+.quizme .cmp td span{filter:blur(7px);user-select:none}.quizme .cmp tr{cursor:pointer}.quizme .cmp .open td span{filter:none;user-select:auto}
+.act svg{background:var(--red)!important}
+/* المنطاد بيتملي مع الوقت */
+.globe{width:82px;height:90px;border-radius:50% 50% 46% 46%/54% 54% 46% 46%}
+#pomo .globe{margin-bottom:12px}.globe::after{content:none}
+#pdots{padding:6px 9px;border-radius:4px 4px 9px 9px;background:#8a4a1c;margin-top:-14px}
+@media(max-width:699px){.globe{width:54px;height:58px}#pomo .globe{margin:0}
+  .scene-row figure{max-width:92px}.scene-row figure svg{width:54px;height:54px}.scene-row{gap:8px;padding:14px 8px}.scene-row figcaption{font-size:14px}.op{font-size:26px}.op svg{width:22px}
+  .stack .card,.stack .card:nth-child(2){width:100%}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
+  .cmp tr{margin-top:14px;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #f3c3a8}
+  .cmp tbody th,.cmp td,.cmp td:last-child{border-radius:0}
+  .cmp td::before{content:attr(data-h);display:block;color:var(--red);font:800 15px/1.5 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+  .cmp td+td{border-top:2px solid #ffe3d2}
+}
+.hi #count{display:inline-block;margin-top:8px;padding:1px 12px;border-radius:99px;background:#3b1f63}
+@media(max-width:699px){.scene{top:auto;bottom:0;height:62%}.cmp tbody th{display:flex;align-items:center;justify-content:space-between;gap:10px}.cmp tbody th .p{margin:0;flex:none}}

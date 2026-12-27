@@ -36,7 +36,7 @@ function askName(first) {
   const d = document.createElement('dialog');
   d.id = 'who'; d.setAttribute('aria-labelledby', 'whot');
   d.innerHTML = `<form><h2 id="whot">${first ? 'أهلا! اسمك إيه؟' : 'تغيير الاسم'}</h2>
-    <p>عشان نشوف مين بيذاكر معانا دلوقتي.</p>
+    ${first ? '<p>مش هنسأل تاني. جهّز حاجة تشربها وتعالى نبدأ.</p>' : ''}
     <label for="fname">الاسم أو اللقب</label><input id="fname" maxlength="20" required autocomplete="off" value="${esc(me.name)}">
     <p id="fnote" role="status"></p>
     <div class="facts"><button class="ok">${first ? 'يلا نذاكر' : 'حفظ'}</button>${first ? '' : '<button type="button" id="fno">إلغاء</button>'}</div></form>`;

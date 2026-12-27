@@ -22,4 +22,6 @@ footer{padding-bottom:28px;font-size:15px}
 .fx{position:absolute;inset:0;pointer-events:none}
 .fx i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(20px,480px,0)}}
+.clouds i{top:auto;right:-160px;height:26px;border-radius:99px;background:#fff5;animation-name:drift}
+@keyframes drift{to{transform:translateX(-720px)}}
 @media(prefers-reduced-motion:reduce){.subject{transition:none}.fx{display:none}}
