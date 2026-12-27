@@ -9,6 +9,14 @@ window.SUBJECTS = [
     theme: { bg: '#0b3341', ink: '#ffffff', accent: '#c92745', on: '#ffffff', fx: 'snow' }
   },
   {
+    folder: 'pc-maintenance',
+    title: 'صيانة الحاسب الآلي',
+    note: '6 محطات و78 سؤال',
+    save: 'siyana',
+    total: 6,
+    theme: { bg: '#0c3b2e', ink: '#ffffff', accent: '#b04a08', on: '#ffffff', fx: 'pulses' }
+  },
+  {
     folder: 'cloud-storage',
     title: 'تطبيقات التخزين السحابي',
     note: '31 محطة و389 سؤال',

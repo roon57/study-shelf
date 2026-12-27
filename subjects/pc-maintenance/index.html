@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة صيانة الحاسب الآلي</title>
+<meta name="description" content="صيانة الحاسب الآلي: أسئلة الشرح ودراسات حالة الأعطال في 6 محطات مرئية قصيرة، مع أسئلة واختبار تفاصيل وتايمر بومودورو.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../shared/css/friends.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="pulses" aria-hidden="true"></div>
+
+<aside id="pomo" aria-label="تايمر بومودورو">
+  <div class="globe" role="timer"><i id="pfill"></i><b id="ptime">٢٥:٠٠</b></div>
+  <strong id="pmode">تركيز</strong>
+  <div class="pdots" id="pdots" aria-hidden="true"></div>
+  <button id="pgo" class="main">ابدأ</button>
+  <button id="plen" title="غيّر مدة التركيز">٢٥ د</button>
+  <button id="pskip">تخطي</button>
+</aside>
+<p id="toast" role="status"></p>
+
+<div id="friends" hidden></div>
+
+<main id="home">
+  <header>
+    <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3b2e"/><stop offset="1" stop-color="#1f7a57"/></linearGradient></defs>
+<path fill="url(#pcb)" d="M0 0H1200V520H0Z"/>
+<path d="M60 0V110L120 170V230M150 0V50L100 100V160M300 0V170L340 210V270M420 0V30L480 90V150M560 0V80L520 120V180M700 0V20L750 70V130M840 0V130L780 190V250M960 0V50L1020 110V170M1090 0V180L1040 230V290M1160 0V80L1190 110V170" fill="none" stroke="#3d9a72" stroke-width="5" stroke-linejoin="round" opacity=".55"/>
+<g fill="#0c3b2e" stroke="#e0a24a" stroke-width="5" opacity=".8"><circle cx="120" cy="234" r="8"/><circle cx="100" cy="164" r="8"/><circle cx="340" cy="274" r="8"/><circle cx="480" cy="154" r="8"/><circle cx="520" cy="184" r="8"/><circle cx="750" cy="134" r="8"/><circle cx="780" cy="254" r="8"/><circle cx="1020" cy="174" r="8"/><circle cx="1040" cy="294" r="8"/><circle cx="1190" cy="174" r="8"/></g>
+<g><path d="M70 330H210V440H70Z" fill="#10231c"/><path d="M84 344H196V426H84Z" fill="#1c3a2f"/><g fill="#e0a24a"><path d="M50 342H70V350H50ZM50 364H70V372H50ZM50 386H70V394H50ZM50 408H70V416H50ZM210 342H230V350H210ZM210 364H230V372H210ZM210 386H230V394H210ZM210 408H230V416H210Z"/></g><circle cx="98" cy="358" r="5" fill="#8fd0ea"/></g>
+<g transform="translate(960 330)"><rect width="150" height="110" rx="8" fill="#10231c"/><g fill="none" stroke="#d3f0dc" stroke-width="5"><circle cx="75" cy="55" r="42"/></g><g fill="#d3f0dc"><path d="M75 55C60 46 60 22 78 20 90 26 85 41 75 55Z"/><path d="M75 55C84 40 108 40 110 58 104 70 89 65 75 55Z"/><path d="M75 55C90 64 90 88 72 90 60 84 65 69 75 55Z"/><path d="M75 55C66 70 42 70 40 52 46 40 61 45 75 55Z"/></g><circle cx="75" cy="55" r="9" fill="#e08a1e"/></g>
+<path d="M0 452H1200V520H0Z" fill="#c98f4a"/><path d="M0 452H1200V464H0Z" fill="#e6b472"/>
+<g><rect x="448" y="236" width="304" height="196" rx="14" fill="#1a2420"/><rect x="462" y="250" width="276" height="168" fill="#d3f0dc"/><path d="M418 432H782L812 462H388Z" fill="#dfe8e2"/><path d="M388 462H812V472Q812 478 804 478H396Q388 478 388 472Z" fill="#9fb3a7"/><path d="M560 432H640L646 442H554Z" fill="#9fb3a7"/>
+<path d="M478 338H530L546 300 570 380 590 322 602 338H640" fill="none" stroke="#1b6148" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684 366 734 420" stroke="#b04a08" stroke-width="20" stroke-linecap="round"/><circle cx="660" cy="336" r="40" fill="#fff" stroke="#e08a1e" stroke-width="12"/><path d="M644 337 656 349 678 324" fill="none" stroke="#1b6148" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(270 474) rotate(-8)"><path d="M0-9H78V9H0Q-10 0 0-9Z" fill="#b04a08"/><path d="M78-4H140L150-7V7L140 4H78Z" fill="#dfe8e2"/></g>
+<g transform="translate(860 476)"><path d="M-20-10H54V10H-20A12 12 0 0 1-20-10Z" fill="#1f6485"/><path d="M96-22A24 24 0 1 0 96 22L82 9V-9Z" fill="#8fb5c4"/><path d="M50-8H72V8H50Z" fill="#8fb5c4"/></g>
+    </svg>
+    <div class="hi">
+      <h1>صيانة الحاسب الآلي</h1>
+      <p>أسئلة الشرح ودراسات الحالة في محطات قصيرة. شاشة واحدة، فكرة واحدة.</p>
+      <div class="acts"><button id="go" class="main">ابدأ</button><button id="rev">أسئلة مراجعة</button><a class="btn" href="../../index.html">كل المواد</a></div>
+      <div class="prog"><i id="bar"></i></div><p id="count" class="small"></p>
+    </div>
+  </header>
+  <div id="trail"></div>
+</main>
+
+<main id="lesson" hidden>
+  <nav>
+    <button id="back">الخريطة</button>
+    <strong id="lname"></strong>
+    <button id="hide" aria-pressed="false">اخفِ الشرح</button>
+  </nav>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <section id="stage" aria-live="polite"></section>
+  <footer><button id="prev">السابق</button><span id="pos"></span><button id="next" class="main">التالي</button></footer>
+</main>
+
+<script src="js/data-1.js?v=1"></script>
+<script src="js/script.js?v=1"></script>
+<script src="js/timer.js?v=1"></script>
+<script type="module" src="../../shared/js/friends.js?v=5"></script>
+</body>
+</html>
