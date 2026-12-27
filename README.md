@@ -17,13 +17,4 @@
 
 الملخصات للمذاكرة، ومش بديل عن الكتاب المقرر.
 
-## مين فاتح دلوقتي
-
-الدواير مخفية لحد ما `shared/js/firebase-config.js` يتملي:
-
-1. من [Firebase Console](https://console.firebase.google.com) اعمل مشروع جديد.
-2. Authentication، وبعدها Sign-in method: شغّل **Anonymous**.
-3. Realtime Database: اعمل قاعدة بيانات بوضع **Locked**، وانسخ محتوى `database.rules.json` في تبويب Rules ودوس Publish.
-4. Project settings: ضيف Web app، وانسخ قيم `firebaseConfig` في الملف. القيم دي عامة بطبيعتها، والحماية في الـ Rules.
-
-بعد أي تعديل في ملفات js أو css، زود رقم `?v=` في صفحات HTML وفي `shared/js/friends.js` عشان المتصفحات تاخد النسخة الجديدة.
+بعد أي تعديل في ملفات js أو css، زود رقم `?v=` في صفحات HTML عشان المتصفحات تاخد النسخة الجديدة.
