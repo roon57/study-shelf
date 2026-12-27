@@ -11,7 +11,7 @@ window.SUBJECTS = [
   {
     folder: 'pc-maintenance',
     title: 'صيانة الحاسب الآلي',
-    note: '6 محطات و78 سؤال',
+    note: 'أسئلة المقالي بس: 6 محطات و78 سؤال',
     save: 'siyana',
     total: 6,
     theme: { bg: '#0c3b2e', ink: '#ffffff', accent: '#b04a08', on: '#ffffff', fx: 'pulses' }
