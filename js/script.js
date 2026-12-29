@@ -9,7 +9,8 @@ const fx = {
     return `<i style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 15}s"></i>`;
   }).join(''),
   clouds: () => [12, 46, 74].map((y, i) => `<i style="top:${y}%;width:${90 + i * 30}px;animation-duration:${34 + i * 11}s;animation-delay:-${i * 14 + 6}s"></i>`).join(''),
-  pulses: () => [8, 34, 52].map((y, i) => `<i style="top:${y}%;animation-duration:${9 + i * 4}s;animation-delay:-${i * 5}s"></i>`).join('')
+  pulses: () => [8, 34, 52].map((y, i) => `<i style="top:${y}%;animation-duration:${9 + i * 4}s;animation-delay:-${i * 5}s"></i>`).join(''),
+  lights: () => '<i></i><i></i>'
 };
 const draw = () => {
   document.getElementById('subjects').innerHTML = window.SUBJECTS.map(s => {
