@@ -24,5 +24,8 @@ footer{padding-bottom:28px;font-size:15px}
 @keyframes fall{to{transform:translate3d(20px,480px,0)}}
 .clouds i{top:auto;right:-160px;height:26px;border-radius:99px;background:#fff5;animation-name:drift}
 .pulses i{right:-120px;width:90px;height:4px;border-radius:9px;background:linear-gradient(90deg,#ffc46b,#ffc46b00);animation-name:drift}
+.lights i{top:-20px;left:50%;width:240px;height:480px;margin-left:-190px;border-radius:0;background:linear-gradient(#ffd24d66,#ffd24d00 80%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate}
+.lights i+i{margin-left:-50px;animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 @keyframes drift{to{transform:translateX(-720px)}}
 @media(prefers-reduced-motion:reduce){.subject{transition:none}.fx{display:none}}

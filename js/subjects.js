@@ -23,5 +23,13 @@ window.SUBJECTS = [
     save: 'sahab',
     total: 31,
     theme: { bg: '#4a2a78', ink: '#ffffff', accent: '#c2410c', on: '#ffffff', fx: 'clouds' }
+  },
+  {
+    folder: 'educational-tv',
+    title: 'الفيديو والتليفزيون التعليمي',
+    note: '57 محطة و653 سؤال',
+    save: 'telfaz',
+    total: 57,
+    theme: { bg: '#3a0d18', ink: '#ffffff', accent: '#ffc53d', on: '#33121a', fx: 'lights' }
   }
 ];
