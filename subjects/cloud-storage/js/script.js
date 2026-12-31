@@ -114,6 +114,7 @@ for (const line of window.COURSE.join('\n').split('\n')) {
   else if (tag === '==') { const [t, p] = rest.split(' ~ '); les = { t, p, s: [] }; groups[groups.length - 1].l.push(L.length); L.push(les); }
   else if (tag === '--') { const [k, p, t] = rest.split(' ~ '); st = { k, p, t, i: [] }; les.s.push(st); }
   else if (tag === '?') { const [p, t, ...o] = rest.split('|'); les.s.push({ k: 'q', t, o, why: `راجع صفحة ${p}.` }); }
+  else if (tag === '=') { const [l, x] = rest.split(':'); st.from = L[l - 1]; st.ans = x.split(',').map(i => L[l - 1].s[i - 1]); }
   else if (tag === '~') st.a = rest;
   else if (tag === '>') st.n = rest;
   else if (tag === '!') st.w = rest;
@@ -127,6 +128,11 @@ for (const line of window.COURSE.join('\n').split('\n')) {
 
 // اختبار التفاصيل من كل كارت في المحطة
 for (const l of L) {
+  if (l.s.some(s => s.k === 'essay')) {
+    l.ne = l.s.filter(s => s.k === 'essay').length;
+    l.s.push({ k: 'sum' });
+    continue;
+  }
   const deck = [];
   l.s.forEach((s, a) => {
     if (s.k === 'q' || s.k === 'act') return;
@@ -182,7 +188,7 @@ function home() {
   $('bar').style.width = d / L.length * 100 + '%';
   $('count').textContent = ar(`خلصت ${d} من ${L.length} محطة`);
   $('go').textContent = d === L.length ? 'من الأول' : d || Object.keys(S.at).length ? 'كمّل من مكانك' : 'ابدأ';
-  $('trail').innerHTML = groups.map(g => `<h2>${g.t}</h2><ol class="stops">${g.l.map(i => `<li><button data-l="${i}" class="${S.done[i] ? 'done' : ''}"><b>${ar(i + 1)}</b><span>${ar(L[i].t)}<small>${ar(`ص ${L[i].p}`)}${S.done[i] ? '، خلصت' : S.at[i] ? ar(`، وقفت عند ${S.at[i] + 1} من ${L[i].s.length}`) : ar(`، ${L[i].nc} شاشات و${L[i].nq} سؤال`)}</small></span></button></li>`).join('')}</ol>`).join('');
+  $('trail').innerHTML = groups.map(g => `<h2>${g.t}</h2><ol class="stops">${g.l.map(i => `<li><button data-l="${i}" class="${S.done[i] ? 'done' : ''}"><b>${ar(i + 1)}</b><span>${ar(L[i].t)}<small>${ar(`ص ${L[i].p}`)}${S.done[i] ? '، خلصت' : S.at[i] ? ar(`، وقفت عند ${S.at[i] + 1} من ${L[i].s.length}`) : ar(L[i].ne ? `، ${L[i].ne} سؤال مقالي` : `، ${L[i].nc} شاشات و${L[i].nq} سؤال`)}</small></span></button></li>`).join('')}</ol>`).join('');
 }
 
 function open(id) {
@@ -201,6 +207,22 @@ function open(id) {
   show();
 }
 
+const body = s => `${s.k === 'map' ? '' : `<h2>${ar(s.t)}</h2>`}<p class="pg">${ar(`صفحة ${s.p}`)}</p>${s.n ? `<p class="intro">${hl(s.n)}</p>` : ''}${s.a ? scene(s.a) : ''}${draw[s.k](s)}${s.w ? `<div class="warn">${icon('flag')}<p>${hl(s.w)}</p></div>` : ''}`;
+
+// المقالي: السؤال الأول، وبعد ما الطالب يجاوب تظهر الإجابة من شاشات الشرح
+function essay(s) {
+  const know = (S.known[cur] || {})[n];
+  $('stage').innerHTML = `<p class="pg">${ar(`${s.from.t}، صفحة ${s.p}`)}</p><h2>${ar(s.t)}</h2>
+    ${n in answered ? `<div class="answer">${s.ans.map(body).join('')}</div>
+    <div class="acts"><button data-e="yes" class="main">عرفتها</button><button data-e="no">لسه</button></div>`
+    : `<p class="intro">${know ? 'عرفتها قبل كده. ' : ''}جاوب بنفسك الأول، وبعدها قارن.</p><div class="acts"><button data-e="see" class="main">اظهر الإجابة</button></div>`}`;
+}
+function sum() {
+  const k = S.known[cur] || {}, es = steps.map((s, i) => [s, i]).filter(x => x[0].k === 'essay');
+  $('stage').innerHTML = `<h2>${ar(`عرفت ${es.filter(x => k[x[1]]).length} من ${es.length}`)}</h2><p class="intro">اختار أي سؤال عشان ترجع له.</p>
+    <div class="opts">${es.map(([s, i]) => `<button data-j="${i}" class="${k[i] ? 'yes' : ''}">${k[i] ? 'عرفتها: ' : 'لسه: '}${ar(s.t)}</button>`).join('')}</div>`;
+}
+
 function show() {
   const s = steps[n];
   if (cur !== 'review') { S.at[cur] = n; save(); }
@@ -208,14 +230,16 @@ function show() {
   $('pos').textContent = ar(`${n + 1} من ${steps.length}`);
   $('prev').disabled = !n;
   $('next').textContent = n < steps.length - 1 ? 'التالي' : 'خلصت';
-  $('hide').hidden = s.k === 'q' || s.k === 'deck' || s.k === 'act';
+  $('hide').hidden = ['q', 'deck', 'act', 'essay', 'sum'].includes(s.k);
   if (s.k === 'deck') recall(s);
+  else if (s.k === 'essay') essay(s);
+  else if (s.k === 'sum') sum();
   else if (s.k === 'q') {
     s.mix = s.mix || shuffle([...s.o]);
     $('stage').innerHTML = `<h2>${ar(s.t)}</h2><div class="opts">${s.mix.map((o, i) => `<button data-o="${i}">${ar(o)}</button>`).join('')}</div><div id="why"></div>`;
     if (n in answered) mark(s, answered[n]);
   } else {
-    $('stage').innerHTML = `${s.k === 'map' ? '' : `<h2>${ar(s.t)}</h2>`}<p class="pg">${ar(`صفحة ${s.p}`)}</p>${s.n ? `<p class="intro">${hl(s.n)}</p>` : ''}${s.a ? scene(s.a) : ''}${draw[s.k](s)}${s.w ? `<div class="warn">${icon('flag')}<p>${hl(s.w)}</p></div>` : ''}`;
+    $('stage').innerHTML = body(s);
   }
   scrollTo(0, 0);
 }
@@ -279,6 +303,14 @@ $('hide').onclick = () => {
 };
 $('stage').addEventListener('click', e => {
   const d = e.target.closest('[data-r]'); if (d) { judge(d.dataset.r); return; }
+  const j = e.target.closest('[data-j]'); if (j) { n = +j.dataset.j; delete answered[n]; show(); return; }
+  const v = e.target.closest('[data-e]');
+  if (v) {
+    if (v.dataset.e === 'see') { answered[n] = 1; essay(steps[n]); return; }
+    const k = S.known[cur] = S.known[cur] || {};
+    if (v.dataset.e === 'yes') k[n] = 1; else delete k[n];
+    save(); next(); return;
+  }
   const b = e.target.closest('[data-o]');
   if (b && !b.disabled) {
     const s = steps[n], i = +b.dataset.o;
