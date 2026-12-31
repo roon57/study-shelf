@@ -177,3 +177,6 @@ footer button{min-width:104px}
 }
 .hi #count{display:inline-block;margin-top:8px;padding:1px 12px;border-radius:99px;background:#3b1f63}
 @media(max-width:699px){.scene{top:auto;bottom:0;height:62%}.cmp tbody th{display:flex;align-items:center;justify-content:space-between;gap:10px}.cmp tbody th .p{margin:0;flex:none}}
+/* إجابة المقالي */
+.answer>h2{margin-top:30px!important;font-size:clamp(22px,4vw,28px)!important;color:var(--mid)}
+.answer+.acts{margin-top:26px}

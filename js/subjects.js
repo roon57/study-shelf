@@ -19,9 +19,9 @@ window.SUBJECTS = [
   {
     folder: 'cloud-storage',
     title: 'تطبيقات التخزين السحابي',
-    note: '31 محطة و389 سؤال',
+    note: '32 محطة و389 سؤال، ومعاهم 22 سؤال مقالي',
     save: 'sahab',
-    total: 31,
+    total: 32,
     theme: { bg: '#4a2a78', ink: '#ffffff', accent: '#c2410c', on: '#ffffff', fx: 'clouds' }
   },
   {
